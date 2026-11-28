@@ -7,36 +7,38 @@ public class EnemySpawn : MonoBehaviour
     public GameObject minionPrefab;
     //ao arrastar o prefab, é importante que voce arraste o prefab dos assets, nao da hierarchy, pq se for da hierarchy,
     //quando o inimigo morre, o prefab também morre
-    public GameObject enemyPrefab;
     public Transform spawnPosition;   
     public LootboxScript lootscript;
+    private int numEnemy = 1;
 
     void Start()
     {
         StartCoroutine(SpawnEnemy());
         
-        Player = FindGameObjectWithTag(Player);
-        lootscript = GetComponent<LootboxScript>();
+        GameObject Player = GameObject.FindGameObjectWithTag("Player");
+        LootboxScript lootscript = GetComponent<LootboxScript>();
     }
 
+    public void IncreaseEnemyNumber()
+    {
+        numEnemy++;
+        //o numero de inimigos que são spawnados aumenta 1
+    }
+    
     IEnumerator SpawnEnemy()
     {
         while (true)
         {
             yield return new WaitForSeconds(3f);
-            Vector2 spawnPosition = Random.insideUnitCircle * 10f;
-            Instantiate(minionPrefab, spawnPosition, Quaternion.identity);
-            if (lootscript.count > 10)
+
+            for (int i = 0; i < numEnemy; i++)
+            // um loop que spawna os inimigos, de acordo com o numero de inimigos a serem spawnados, que é definido na variavel
+            // numEnemy, sendo que esse numero aumenta a cada meta do lootboxscript.
             {
-                yield return new WaitForSeconds(5f);
-                Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
+                Vector2 spawnPosition = Random.insideUnitCircle * 10f;
+                Instantiate(minionPrefab, spawnPosition, Quaternion.identity);
             }
         }
     }
 
-    
-    void Update()
-    {
-        
-    }
 }

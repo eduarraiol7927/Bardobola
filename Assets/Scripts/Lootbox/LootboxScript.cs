@@ -7,6 +7,7 @@ public class LootboxScript : MonoBehaviour
 {   
     EnemyBehaviour enemBeh;
     PlayerLife playerLife;
+    EnemySpawn enemySpawn;
     public GameObject boxPrefab;
     public int count = 0;
     public int meta = 25;
@@ -19,6 +20,7 @@ public class LootboxScript : MonoBehaviour
         GameObject Enemy = GameObject.FindGameObjectWithTag("Enemy");
         enemBeh = Enemy.GetComponent<EnemyBehaviour>();
         playerLife = Player.GetComponent<PlayerLife>();
+        enemySpawn = GetComponent<EnemySpawn>();
     }
 
     void Update()
@@ -26,11 +28,13 @@ public class LootboxScript : MonoBehaviour
 
         Debug.Log("Inimigos mortos: " + count);
         if (count >= meta)
-        //se o numero de inimigos mortos for maior ou igual a meta de inimigos(25, 50, 100, 200...), spawnar uma lootbox
+        //se o numero de inimigos mortos for maior ou igual a meta de inimigos(5, 10, 20, 40, 80...), spawnar uma lootbox
         {   
             Vector2 boxPos = Random.insideUnitCircle * 10f;
             Instantiate(boxPrefab, boxPos, Quaternion.identity);
             boxPrefab.SetActive(true);
+            enemySpawn.IncreaseEnemyNumber();
+            //a cada meta batida, o numero de inimigos que são spawnados aumenta 1.
             meta *= 2;
         }
     }
