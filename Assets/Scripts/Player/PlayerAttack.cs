@@ -13,6 +13,7 @@ public class PlayerAttack : MonoBehaviour
         if (value.isPressed)
         {
             GameObject instanciado = Instantiate(prefab, firePoint, Quaternion.identity);
+            instanciado.transform.localScale = new Vector3(0.1f, 0.1f, 0f);
 
             Destroy(instanciado, 3f);
         }

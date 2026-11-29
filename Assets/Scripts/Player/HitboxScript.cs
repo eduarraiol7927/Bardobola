@@ -25,13 +25,18 @@ public class HitboxScript : MonoBehaviour
         playerMovement = GameObject.FindWithTag("Player").GetComponent<PlayerMovement>();
         //chamamos nosso script, usando o findwithtag pra puxar-lo do player especificamente.
 
-        transform.localScale = new Vector3(0.5f, 0.5f, 0f);
+        transform.localScale = new Vector3(0.15f, 0.15f, 0f);
         //aparece
         rb.AddForce(playerMovement.lastDirection * 5f, ForceMode2D.Impulse);
         //se move, na direção q o player estava ou está andando.
         //coloquei o rb.addforce no start pois no update, um projetil se alterava por conta de outro que acabava de ser atirado.
     }
 
+    void Update()
+    {
+        transform.Rotate(0f, 0f, 360f * Time.deltaTime);
+        //faz o projetil girar 
+    }
 
     void OnTriggerEnter2D(Collider2D obj)
     {
