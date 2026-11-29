@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class EnemyBehaviour : MonoBehaviour
 {   
+    private FeatureScript ftScript;
     private Rigidbody2D rb;
     public float enemyDamage = 5f;
     public GameObject Player;
@@ -13,6 +14,7 @@ public class EnemyBehaviour : MonoBehaviour
 
     void Start()
     {
+        ftScript = GameObject.FindWithTag("Player").GetComponent<FeatureScript>();
         Player = GameObject.FindGameObjectWithTag("Player");
         lootscript = Player.GetComponent<LootboxScript>();
 
@@ -37,8 +39,15 @@ public class EnemyBehaviour : MonoBehaviour
 
     void Update()
     {
-        ChasePlayer();
-
+        if (ftScript.timeStopped == false)
+        {
+            ChasePlayer();
+        }
+        else
+        {
+            rb.constraints = RigidbodyConstraints2D.FreezePosition;
+        }
+        
         if (life <= 0)
         {
             lootscript.count++;

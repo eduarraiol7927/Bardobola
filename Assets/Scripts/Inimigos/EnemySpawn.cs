@@ -16,7 +16,7 @@ public class EnemySpawn : MonoBehaviour
         StartCoroutine(SpawnEnemy());
         
         GameObject Player = GameObject.FindGameObjectWithTag("Player");
-        LootboxScript lootscript = GetComponent<LootboxScript>();
+        lootscript = GetComponent<LootboxScript>();
     }
 
     public void IncreaseEnemyNumber()
